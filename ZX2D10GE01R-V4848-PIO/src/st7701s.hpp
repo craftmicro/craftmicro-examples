@@ -7,9 +7,8 @@ using namespace craft;
 
 class ST7701S: public Display {
 public:
-    ST7701S(int bufferHeight = 1, int pixelScale = 1);
-
-    void drawPixel565(color565 color);
+    ST7701S(int pixelScale = 1);
+    
 protected:
     Arduino_DataBus *bus;
     Arduino_ESP32RGBPanel *panel;

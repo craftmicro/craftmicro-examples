@@ -8,10 +8,8 @@ App* app;
 PlySprite* ninjaSprite;
 
 void setup() {
-    Serial.begin(9600);
-
     // Create a new application
-    app = new App(new TFTDisplay(3, 1, 4));
+    app = new App(new TFTDisplay(3, 4));
 
     // Set background color
     app->stage->backgroundColor(Color8888::SaddleBrown);
