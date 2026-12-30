@@ -1,6 +1,6 @@
 #include "st7701s.hpp"
 
-ST7701S::ST7701S(int bufferHeight, int pixelScale) {
+ST7701S::ST7701S(int pixelScale) {
     bus = new Arduino_SWSPI(
         GFX_NOT_DEFINED /* DC */, 21 /* CS */,
         47 /* SCK */, 41 /* MOSI */, GFX_NOT_DEFINED /* MISO */);
@@ -21,14 +21,9 @@ ST7701S::ST7701S(int bufferHeight, int pixelScale) {
     pinMode(38, OUTPUT);
     digitalWrite(38, HIGH);
 
-    lineBufferHeight = bufferHeight;
     this->pixelScale = pixelScale;
     pixelFormat = PixelFormat::RGB565;
     width = gfx->width();
     height = gfx->height();
+    framebuffer = (void*)gfx->getFramebuffer();
 }
-
-void ST7701S::drawPixel565(color565 color) {
-    gfx->writePixelPreclipped(_x, _y, color);
-}
-
